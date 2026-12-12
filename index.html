@@ -30,22 +30,25 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    html {
       margin: 0;
       padding: 0;
       width: 100%;
-      min-height: 100%;
+      overflow-x: clip;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
       background: #efe2de;
       color: var(--ink);
       font-family: var(--font-body);
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-      overscroll-behavior-y: none;
-    }
-
-    body.locked {
-      overflow: hidden;
-      height: 100dvh;
+      overflow: visible;
+      touch-action: pan-y;
     }
 
     .phone-stage {
@@ -54,6 +57,7 @@
       max-width: var(--phone-max);
       min-height: 100dvh;
       margin: 0 auto;
+      touch-action: pan-y;
       background:
         radial-gradient(circle at 18% 22%, rgba(255, 248, 240, 0.85) 0%, transparent 45%),
         radial-gradient(circle at 84% 52%, rgba(244, 212, 206, 0.45) 0%, transparent 48%),
@@ -1584,7 +1588,7 @@
     }
   </style>
 </head>
-<body class="locked">
+<body>
   <div class="phone-stage">
     <div id="paper-grain" class="paper-grain"></div>
     <div id="royal-page-frame" class="royal-page-frame" aria-hidden="true"></div>
@@ -2492,7 +2496,9 @@
 
       const allImgs = Array.from(document.querySelectorAll("img"));
       const imgPromises = allImgs.map(img => img.decode ? img.decode().catch(() => {}) : Promise.resolve());
-      const fontPromise = document.fonts ? document.fonts.ready : Promise.resolve();
+      const fontPromise = document.fonts
+        ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))])
+        : Promise.resolve();
       await Promise.all([fontPromise, ...imgPromises]);
 
       setProgress(100, "Ready");
@@ -2514,6 +2520,7 @@
     function openBook() {
       if (opened || !tapCta.classList.contains("ready")) return;
       opened = true;
+      window.scrollTo(0, 0);
       MusicEngine.fadeIn();
       bookCover.classList.add("flipped");
       bookScene.classList.add("opening");
@@ -2521,7 +2528,6 @@
 
       setTimeout(() => {
         openingStage.classList.add("zooming");
-        document.body.classList.remove("locked");
         document.getElementById("royal-page-frame").classList.add("visible");
         document.getElementById("jharokha-crown").classList.add("visible");
         document.getElementById("corner-roses-layer").classList.add("visible");
