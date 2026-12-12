@@ -63,7 +63,7 @@
       overflow-x: clip;
     }
 
-    /* Royal continuous gold-foil side border frame */
+    /* Royal continuous gold-foil side border frame + corner filigree */
     .royal-page-frame {
       position: fixed;
       top: 8px;
@@ -71,8 +71,8 @@
       left: 50%;
       transform: translateX(-50%);
       width: calc(min(100vw, var(--phone-max)) - 16px);
-      border: 1px solid rgba(212, 175, 55, 0.32);
-      border-radius: 14px;
+      border: 1.25px solid rgba(212, 175, 55, 0.42);
+      border-radius: 16px;
       pointer-events: none;
       z-index: 33;
       opacity: 0;
@@ -85,9 +85,25 @@
       content: "";
       position: absolute;
       inset: 4px;
-      border: 0.6px solid rgba(212, 175, 55, 0.2);
-      border-radius: 10px;
+      border: 0.7px solid rgba(212, 175, 55, 0.25);
+      border-radius: 12px;
     }
+
+    /* Delicate translucent palace jharokha arch silhouette at top */
+    .jharokha-crown {
+      position: fixed;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(min(100vw, var(--phone-max)) - 24px);
+      height: 62px;
+      pointer-events: none;
+      z-index: 32;
+      opacity: 0;
+      transition: opacity 1s ease 0.2s;
+    }
+
+    .jharokha-crown.visible { opacity: 0.55; }
 
     .paper-grain {
       position: fixed;
@@ -120,10 +136,51 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle at 50% 42%, #fdf6f2 0%, #f5e2dd 58%, #ebd1ca 100%);
+      background:
+        radial-gradient(circle at 50% 44%, rgba(255, 245, 226, 0.9) 0%, rgba(246, 224, 218, 0.85) 54%, #e9ccc4 100%);
       overflow: hidden;
       transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: opacity, transform;
+    }
+
+    .opening-frame {
+      position: absolute;
+      inset: 12px;
+      border: 1.25px solid rgba(196, 154, 69, 0.52);
+      border-radius: 16px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .opening-frame::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 0.7px solid rgba(196, 154, 69, 0.32);
+      border-radius: 12px;
+    }
+
+    .opening-aura {
+      position: absolute;
+      width: 340px;
+      height: 430px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(235, 195, 110, 0.34) 0%, rgba(212, 175, 55, 0.1) 48%, transparent 72%);
+      pointer-events: none;
+      z-index: 2;
+      animation: auraPulse 4s ease-in-out infinite;
+    }
+
+    .opening-kicker {
+      position: relative;
+      z-index: 14;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin: 0 0 14px;
+      text-align: center;
     }
 
     #opening-stage.zooming {
@@ -141,12 +198,12 @@
       user-select: none;
     }
 
-    .open-rose-back-tl { top: -10px; left: -12px; width: 145px; z-index: 1; opacity: 0.92; }
-    .open-rose-back-tr { top: -8px; right: -10px; width: 130px; z-index: 1; opacity: 0.9; }
-    .open-rose-back-bl { bottom: -10px; left: -10px; width: 130px; z-index: 1; opacity: 0.9; }
-    .open-rose-back-br { bottom: -10px; right: -10px; width: 155px; z-index: 1; opacity: 0.94; }
-    .open-rose-front-tl { top: 46px; left: -34px; width: 104px; z-index: 12; opacity: 0.92; }
-    .open-rose-front-br { bottom: 44px; right: -34px; width: 112px; z-index: 12; opacity: 0.92; }
+    .open-rose-back-tl { top: -14px; left: -14px; width: 158px; z-index: 3; opacity: 0.94; }
+    .open-rose-back-tr { top: -12px; right: -12px; width: 142px; z-index: 3; opacity: 0.92; }
+    .open-rose-back-bl { bottom: -12px; left: -12px; width: 142px; z-index: 3; opacity: 0.92; }
+    .open-rose-back-br { bottom: -14px; right: -14px; width: 164px; z-index: 3; opacity: 0.95; }
+    .open-rose-front-tl { top: 42px; left: -36px; width: 108px; z-index: 12; opacity: 0.92; }
+    .open-rose-front-br { bottom: 42px; right: -36px; width: 114px; z-index: 12; opacity: 0.92; }
 
     .loader-pill {
       position: relative;
@@ -265,9 +322,50 @@
     }
 
     .book-front {
-      box-shadow: 0 18px 34px rgba(56, 9, 20, 0.35);
+      box-shadow:
+        0 20px 38px rgba(56, 9, 20, 0.38),
+        inset 0 0 0 1px rgba(230, 200, 117, 0.35);
       background: #5c1322;
     }
+
+    /* Gilded gold page-edge thickness on right edge of book */
+    .book-page-edges {
+      position: absolute;
+      top: 6px;
+      bottom: 6px;
+      right: -7px;
+      width: 9px;
+      border-radius: 0 6px 6px 0;
+      background: repeating-linear-gradient(
+        90deg,
+        #e6c875 0px,
+        #f8e6b4 1.5px,
+        #b68934 3px
+      );
+      box-shadow: 2px 4px 10px rgba(56, 9, 20, 0.25);
+      z-index: 2;
+      transition: opacity 0.4s ease;
+    }
+
+    .book-scene.opening .book-page-edges { opacity: 0; }
+
+    /* Silk & gold bookmark ribbon hanging from bottom of book */
+    .book-ribbon {
+      position: absolute;
+      bottom: -28px;
+      right: 34px;
+      width: 14px;
+      height: 36px;
+      background: linear-gradient(90deg, #a67c2e 0%, #f1d98c 45%, #c59638 100%);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+      z-index: 2;
+      transform-origin: top center;
+      animation: tasselSwing 3s ease-in-out infinite;
+      filter: drop-shadow(0 3px 5px rgba(56, 9, 20, 0.3));
+      transition: opacity 0.4s ease;
+    }
+
+    .book-scene.opening .book-ribbon { opacity: 0; }
 
     .book-cover-img {
       width: 100%;
@@ -509,12 +607,36 @@
       position: absolute;
       top: 52%;
       left: 50%;
-      width: 310px;
-      height: 310px;
+      width: 340px;
+      height: 340px;
       transform: translate(-50%, -50%);
-      background: radial-gradient(circle, rgba(235, 200, 120, 0.16) 0%, rgba(235, 200, 120, 0) 70%);
+      background: radial-gradient(circle, rgba(235, 195, 110, 0.22) 0%, rgba(235, 195, 110, 0.07) 48%, rgba(235, 195, 110, 0) 72%);
       pointer-events: none;
       z-index: 0;
+    }
+
+    /* Candlelight spotlight behind active 3D cards & reception */
+    .carousel-spotlight {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 290px;
+      height: 380px;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(ellipse at center, rgba(242, 211, 128, 0.24) 0%, rgba(212, 175, 55, 0.06) 52%, transparent 74%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .royal-crest-box {
+      position: relative;
+      max-width: 328px;
+      margin: 0 auto;
+      padding: 28px 20px 26px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255, 251, 246, 0.72) 0%, rgba(248, 232, 226, 0.56) 100%);
+      border: 1.25px solid rgba(212, 175, 55, 0.62);
+      box-shadow: 0 14px 36px rgba(110, 31, 47, 0.08), inset 0 0 0 4px rgba(212, 175, 55, 0.16);
     }
 
     .blur-reveal {
@@ -685,12 +807,26 @@
     }
 
     .rod-finial {
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 32%, #fff3c4, #d4af37 58%, #865d17 100%);
-      box-shadow: 0 3px 8px rgba(78, 17, 31, 0.25);
-      margin: 0 -6px;
+      background: radial-gradient(circle at 35% 32%, #fff5cc, #d4af37 56%, #7c5412 100%);
+      box-shadow: 0 3px 10px rgba(78, 17, 31, 0.28), inset 0 0 0 1.5px rgba(255, 248, 220, 0.5);
+      margin: 0 -7px;
+      position: relative;
+    }
+
+    .rod-finial::after {
+      content: "";
+      position: absolute;
+      top: 25px;
+      left: 50%;
+      width: 6px;
+      height: 10px;
+      transform: translateX(-50%);
+      border-radius: 99px;
+      background: radial-gradient(circle at 35% 30%, #fffdf8, #e6d4b5);
+      box-shadow: 0 2px 4px rgba(78, 17, 31, 0.2);
     }
 
     .scroll-body-wrap {
@@ -1405,6 +1541,10 @@
 
     .is-paused, .is-paused * { animation-play-state: paused !important; }
 
+    @keyframes auraPulse {
+      0%, 100% { transform: scale(0.96); opacity: 0.78; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
     @keyframes slowSpin {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
@@ -1448,6 +1588,11 @@
   <div class="phone-stage">
     <div id="paper-grain" class="paper-grain"></div>
     <div id="royal-page-frame" class="royal-page-frame" aria-hidden="true"></div>
+    <svg id="jharokha-crown" class="jharokha-crown" viewBox="0 0 400 62" fill="none" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M4 4 C40 42, 72 42, 100 18 C128 42, 165 48, 200 22 C235 48, 272 42, 300 18 C328 42, 360 42, 396 4" stroke="#c49a45" stroke-width="1.2" stroke-opacity="0.75"/>
+      <path d="M4 10 C40 48, 72 48, 100 24 C128 48, 165 54, 200 28 C235 54, 272 48, 300 24 C328 48, 360 48, 396 10" stroke="#c49a45" stroke-width="0.7" stroke-dasharray="3 3" stroke-opacity="0.6"/>
+      <circle cx="100" cy="24" r="3" fill="#e6c875"/><circle cx="200" cy="28" r="3.5" fill="#e6c875"/><circle cx="300" cy="24" r="3" fill="#e6c875"/>
+    </svg>
     <canvas id="petal-canvas"></canvas>
 
     <!-- Fixed Corner Roses (extracted directly from your provided images) -->
@@ -1477,13 +1622,26 @@
 
     <!-- 1. OPENING: 3D WINE-VELVET BOOK (USER'S EXACT BOOK DESIGN) -->
     <section id="opening-stage" aria-label="Wedding Invitation Cover">
+      <div class="opening-frame" aria-hidden="true"></div>
+      <div class="opening-aura" aria-hidden="true"></div>
+      <div class="sparkle-layer" aria-hidden="true">
+        <span class="sparkle-dot" style="top:18%; left:18%; animation-delay:0s;"></span>
+        <span class="sparkle-dot" style="top:24%; right:20%; animation-delay:0.8s;"></span>
+        <span class="sparkle-dot" style="bottom:28%; left:16%; animation-delay:1.3s;"></span>
+        <span class="sparkle-dot" style="bottom:24%; right:18%; animation-delay:0.5s;"></span>
+      </div>
+
       <img id="open-rose-back-tl" class="open-rose open-rose-back-tl" alt="" />
       <img id="open-rose-back-tr" class="open-rose open-rose-back-tr" alt="" />
       <img id="open-rose-back-bl" class="open-rose open-rose-back-bl" alt="" />
       <img id="open-rose-back-br" class="open-rose open-rose-back-br" alt="" />
 
+      <p class="opening-kicker">✦ &nbsp; श्री गणेशाय नमः &nbsp; ✦</p>
+
       <div id="book-scene" class="book-scene" role="button" tabindex="0" aria-label="Tap the book to open">
         <div class="book-shadow"></div>
+        <div class="book-page-edges" aria-hidden="true"></div>
+        <div class="book-ribbon" aria-hidden="true"></div>
         <div class="book-inside">
           <svg class="book-inside-emblem" viewBox="0 0 80 80" fill="none">
             <circle cx="40" cy="40" r="34" stroke="#c49a45" stroke-width="1.2" stroke-dasharray="3 3" />
@@ -1628,6 +1786,7 @@
         </svg>
 
         <div id="fest-carousel" class="carousel-shell">
+          <div class="carousel-spotlight" aria-hidden="true"></div>
           <div id="fest-track" class="carousel-track"></div>
         </div>
         <div class="carousel-nav-row">
@@ -1652,6 +1811,7 @@
         </svg>
 
         <div id="story-carousel" class="carousel-shell">
+          <div class="carousel-spotlight" aria-hidden="true"></div>
           <div id="story-track" class="carousel-track story-track"></div>
         </div>
         <div class="carousel-nav-row">
@@ -1716,32 +1876,34 @@
 
       <!-- 8. CLOSING -->
       <section id="closing-section" class="closing-section" data-anim-section>
-        <div class="closing-ganesh-wrap blur-reveal">
-          <svg class="closing-halo" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-            <circle cx="50" cy="50" r="46" stroke="#c49a45" stroke-width="1" stroke-dasharray="3 3" />
-            <circle cx="50" cy="50" r="40" stroke="#c49a45" stroke-width="0.7" />
-          </svg>
-          <svg class="closing-ganesh" viewBox="0 0 100 100" fill="none">
-            <path d="M50 18 L54 26 H46 L50 18Z" fill="#b88c3a"/>
-            <path d="M40 28 C44 23 56 23 60 28 C55 30 45 30 40 28Z" stroke="#b88c3a" stroke-width="2"/>
-            <path d="M37 36 C27 31 24 44 29 52 C33 55 37 53 39 48" stroke="#b88c3a" stroke-width="2" stroke-linecap="round"/>
-            <path d="M63 36 C73 31 76 44 71 52 C67 55 63 53 61 48" stroke="#b88c3a" stroke-width="2" stroke-linecap="round"/>
-            <path d="M40 36 C44 30 56 30 60 36 C62 43 57 49 52 51 C48 52 47 57 52 60 C57 63 62 59 62 55" stroke="#b88c3a" stroke-width="2.4" stroke-linecap="round"/>
-            <circle cx="45" cy="41" r="1.5" fill="#b88c3a"/>
-            <circle cx="55" cy="41" r="1.5" fill="#b88c3a"/>
-            <path d="M32 72 C38 63 62 63 68 72 C59 77 41 77 32 72Z" stroke="#b88c3a" stroke-width="1.8"/>
-          </svg>
+        <div class="royal-crest-box blur-reveal">
+          <div class="closing-ganesh-wrap">
+            <svg class="closing-halo" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+              <circle cx="50" cy="50" r="46" stroke="#c49a45" stroke-width="1" stroke-dasharray="3 3" />
+              <circle cx="50" cy="50" r="40" stroke="#c49a45" stroke-width="0.7" />
+            </svg>
+            <svg class="closing-ganesh" viewBox="0 0 100 100" fill="none">
+              <path d="M50 18 L54 26 H46 L50 18Z" fill="#b88c3a"/>
+              <path d="M40 28 C44 23 56 23 60 28 C55 30 45 30 40 28Z" stroke="#b88c3a" stroke-width="2"/>
+              <path d="M37 36 C27 31 24 44 29 52 C33 55 37 53 39 48" stroke="#b88c3a" stroke-width="2" stroke-linecap="round"/>
+              <path d="M63 36 C73 31 76 44 71 52 C67 55 63 53 61 48" stroke="#b88c3a" stroke-width="2" stroke-linecap="round"/>
+              <path d="M40 36 C44 30 56 30 60 36 C62 43 57 49 52 51 C48 52 47 57 52 60 C57 63 62 59 62 55" stroke="#b88c3a" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="45" cy="41" r="1.5" fill="#b88c3a"/>
+              <circle cx="55" cy="41" r="1.5" fill="#b88c3a"/>
+              <path d="M32 72 C38 63 62 63 68 72 C59 77 41 77 32 72Z" stroke="#b88c3a" stroke-width="1.8"/>
+            </svg>
+          </div>
+
+          <p class="eyebrow" style="margin-bottom:8px;">With Blessings</p>
+          <h2 class="closing-quote">We can&rsquo;t wait to celebrate with you</h2>
+          <p id="closing-families-el" class="closing-families">
+            With love, the Sharma &amp; Mehta families
+          </p>
+
+          <button id="open-rsvp-btn" class="btn-gold-outline" type="button">
+            Will You Join Us? &middot; RSVP
+          </button>
         </div>
-
-        <p class="eyebrow blur-reveal" style="margin-bottom:8px;">With Blessings</p>
-        <h2 class="closing-quote blur-reveal">We can&rsquo;t wait to celebrate with you</h2>
-        <p id="closing-families-el" class="closing-families blur-reveal">
-          With love, the Sharma &amp; Mehta families
-        </p>
-
-        <button id="open-rsvp-btn" class="btn-gold-outline blur-reveal" type="button">
-          Will You Join Us? &middot; RSVP
-        </button>
       </section>
     </main>
   </div>
@@ -2361,6 +2523,7 @@
         openingStage.classList.add("zooming");
         document.body.classList.remove("locked");
         document.getElementById("royal-page-frame").classList.add("visible");
+        document.getElementById("jharokha-crown").classList.add("visible");
         document.getElementById("corner-roses-layer").classList.add("visible");
         document.getElementById("marigold-bar").classList.add("visible");
         document.getElementById("music-controls").classList.add("visible");
